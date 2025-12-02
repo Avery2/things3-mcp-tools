@@ -2,6 +2,10 @@
 
 Model Context Protocol (MCP) tools for Things3 task management with optional Notion integration. Provides comprehensive automation for Things3 via AppleScript and direct SQLite access, with Claude Code skills for workflow guidance.
 
+## Demo
+
+https://github.com/user-attachments/assets/42e9f9a0-28b8-40d1-98d6-5d6c7457f23f
+
 ## What This Provides
 
 **MCP Tools for Things3:**
