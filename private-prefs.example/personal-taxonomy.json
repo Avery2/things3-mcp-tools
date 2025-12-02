@@ -1,0 +1,59 @@
+{
+  "things3": {
+    "work_classification": {
+      "work_tag": "YOUR_WORK_TAG",
+      "work_areas": ["Your Work Area"],
+      "description": "Applied to all work-related tasks. Tag inheritance means tags on areas and lists automatically apply to tasks within them."
+    },
+    "priority_system": {
+      "priority_tags": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+      "priority_levels": {
+        "high": {
+          "range": [1, 2, 3],
+          "description": "Highest priority, usually kept in today view"
+        },
+        "medium": {
+          "range": [4, 5, 6],
+          "description": "May be moved to tomorrow if not relevant"
+        },
+        "low": {
+          "range": [7, 8, 9],
+          "description": "Often removed from today view during cleanup"
+        }
+      },
+      "description": "Lower numbers = more important. Priority can be sequential and enforced: within a view, ideally only ONE task has tag '1', ONE task with tag '2', etc. This creates an ordered work queue. Adjust this approach to match your personal workflow."
+    },
+    "today_view_philosophy": {
+      "principles": [
+        "Should contain tasks that can realistically be completed in one day",
+        "High priority items stay",
+        "Tasks relevant to current focus/context stay",
+        "Old or irrelevant tasks get moved out",
+        "Clean today view = productive day"
+      ]
+    },
+    "common_usage_patterns": {
+      "todays_tasks": "read_tasks with when='today'",
+      "work_tasks": "read_tasks with tags=['YOUR_WORK_TAG']",
+      "high_priority": "read_tasks with max_priority=3 (remember: lower = more important)",
+      "work_area_tasks": "read_tasks with area='Your Work Area'",
+      "priority_1_task": "read_tasks with tags=['1'] - if using sequential priority, should return exactly one task",
+      "next_three_tasks": "read_tasks with tags=['1', '2', '3'] - top priority items in order"
+    }
+  },
+  "notion": {
+    "workspace_info": "See ./notion/ directory for detailed workspace organization",
+    "default_migration_block_id": "your_default_block_id_here",
+    "project_block_mappings": {},
+    "preferences": {
+      "layout": {
+        "columns": "triple-column layouts preferred for organizing information and tasks",
+        "description": "Preferred page layout patterns"
+      },
+      "content_reuse": {
+        "synced_blocks": "strongly preferred whenever reusing text makes sense, especially for to-do list tasks",
+        "description": "Content reuse strategies and preferences"
+      }
+    }
+  }
+}

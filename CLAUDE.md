@@ -17,13 +17,11 @@ Claude automatically loads relevant Skills when working with productivity tasks:
 ## Key Reference Files
 
 Personal context is maintained in:
-- `personal_preferences.md` - General interaction preferences (gitignored)
-- `private-prefs/personal-taxonomy.json` - Personal work areas, tags, and organizational patterns (gitignored)
+- `private-prefs/personal-taxonomy.json` - Personal work areas, tags, organizational patterns, and preferences (gitignored)
 
 **Note**: Some files and skills are gitignored as they contain personal workflow patterns:
 - `private-prefs/` - Personal taxonomy and preferences
 - `.claude/skills/inbox-processing/` - Personal inbox processing workflows
-- `personal_preferences.md` - Interaction preferences
 - `RESTRUCTURE_*.md` - Historical tracking notes
 
 These files exist locally but won't appear in the public repository. Example versions are provided where applicable (e.g., `inbox-processing.example/`).
