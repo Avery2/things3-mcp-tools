@@ -72,6 +72,9 @@ Model Context Protocol (MCP) tools for Things3 task management with optional Not
    cp private-prefs.example.json private-prefs/personal-taxonomy.json
    # Edit with your tags, areas, and preferences
    ```
+### Adding Notion MCP (Optional)
+
+You can use both Things3 and Notion MCP tools together in Claude Code. You can read about the Notion MCP [here](https://developers.notion.com/docs/mcp).
 
 ## Available Tools
 
