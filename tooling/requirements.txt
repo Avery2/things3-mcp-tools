@@ -1,0 +1,16 @@
+# Python dependencies for Things3 + Notion MCP tools
+
+# Things3 integration
+things.py>=0.0.15
+
+# Notion API client
+notion-client>=2.0.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# macOS AppleScript integration (for task creation/editing)
+pyobjc>=9.0
+
+# Optional: For enhanced date parsing
+python-dateutil>=2.8.0

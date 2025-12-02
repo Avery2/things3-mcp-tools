@@ -1,0 +1,51 @@
+temp/
+
+# Private preferences - personal settings not to be shared
+private-prefs/
+personal_preferences.md
+RESTRUCTURE_*.md
+
+# Private skills - personal workflow patterns
+.claude/skills/inbox-processing/
+
+# Environment files - contains API keys and secrets
+.env
+tooling/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.npm
+.yarn-integrity
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Notion/Things3 cache files
+.lastblockid
+
+# Log files
+*.log
+Things 3 AppleScript Guide.txt

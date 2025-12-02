@@ -1,0 +1,445 @@
+{
+  "tools": [
+    {
+      "name": "read_tasks",
+      "script": "../scripts/read_tasks.py",
+      "description": "Read Things3 tasks using clean AppleScript architecture. Get tasks from lists (Today, Inbox, Anytime, Someday, Upcoming, Logbook) with Python filtering by tags, area, project, priority, title, and status.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "when": {
+            "type": "string",
+            "description": "Things3 list name: 'today', 'inbox', 'anytime', 'someday', 'upcoming', 'completed', 'logbook', 'trash'"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Filter by tags (task must have ALL specified tags)"
+          },
+          "area": {
+            "type": "string",
+            "description": "Filter by area title"
+          },
+          "project": {
+            "type": "string",
+            "description": "Filter by project title"
+          },
+          "title_contains": {
+            "type": "string",
+            "description": "Filter tasks where title contains this string (case-insensitive)"
+          },
+          "min_priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "Minimum priority level (1-9)"
+          },
+          "max_priority": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 9,
+            "description": "Maximum priority level (1-9)"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["incomplete", "completed", "canceled"],
+            "default": "incomplete",
+            "description": "Task status filter"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Limit number of results returned"
+          },
+          "include_notes": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include task notes in output"
+          },
+          "list_projects": {
+            "type": "boolean",
+            "default": false,
+            "description": "List projects within specified area instead of tasks (requires 'area' parameter)"
+          }
+        }
+      }
+    },
+    {
+      "name": "search_tasks",
+      "script": "../scripts/search_tasks.py",
+      "description": "Search Things3 tasks by string query using things.py for direct SQLite access. Searches titles and notes across all tasks with optional filtering by list, tags, area, project, and status. Faster and more comprehensive than title_contains parameter.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Search query string (searches both titles and notes)"
+          },
+          "when": {
+            "type": "string",
+            "description": "Optional filter by list: 'today', 'inbox', 'anytime', 'someday', 'upcoming'"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Filter by tags (task must have ALL specified tags)"
+          },
+          "area": {
+            "type": "string",
+            "description": "Filter by area title"
+          },
+          "project": {
+            "type": "string",
+            "description": "Filter by project title"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["incomplete", "completed", "canceled"],
+            "default": "incomplete",
+            "description": "Task status filter"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Limit number of results returned"
+          },
+          "include_notes": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include task notes in output"
+          }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "create_task",
+      "script": "../scripts/create_task.py",
+      "description": "Create a new task in Things3 using clean AppleScript architecture. Supports title, notes, scheduling (today/anytime/someday/upcoming), tags, and area/project assignment.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Task title"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Task notes"
+          },
+          "when": {
+            "type": "string",
+            "description": "When to schedule: 'today', 'anytime', 'someday', 'upcoming'"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tags to apply"
+          },
+          "area": {
+            "type": "string",
+            "description": "Area to place task in"
+          },
+          "project": {
+            "type": "string",
+            "description": "Project to place task in"
+          }
+        },
+        "required": ["title"]
+      }
+    },
+    {
+      "name": "edit_task",
+      "script": "../scripts/edit_task.py",
+      "description": "Edit an existing task in Things3 using clean AppleScript architecture. Supports updating title, notes, scheduling, tags, area/project assignment, and completion status.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuid": {
+            "type": "string",
+            "description": "UUID of task to edit"
+          },
+          "title": {
+            "type": "string",
+            "description": "New task title"
+          },
+          "notes": {
+            "type": "string",
+            "description": "New task notes"
+          },
+          "when": {
+            "type": "string",
+            "description": "Move task between lists: 'today', 'anytime', 'someday', 'upcoming', 'none'"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "New tags (replaces existing)"
+          },
+          "area": {
+            "type": "string",
+            "description": "Move to this area"
+          },
+          "project": {
+            "type": "string",
+            "description": "Move to this project"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["complete", "completed", "incomplete", "cancel", "canceled"],
+            "description": "Change task status"
+          }
+        },
+        "required": ["task_uuid"]
+      }
+    },
+    {
+      "name": "delete_tasks",
+      "script": "../scripts/delete_tasks.py",
+      "description": "Delete one or more tasks by moving them to trash. Accepts multiple task UUIDs for bulk deletion.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "UUIDs of tasks to delete",
+            "minItems": 1
+          }
+        },
+        "required": ["task_uuids"]
+      }
+    },
+    {
+      "name": "complete_tasks",
+      "script": "../scripts/complete_tasks.py",
+      "description": "Mark one or more tasks as completed. Accepts multiple task UUIDs for bulk completion.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "UUIDs of tasks to complete",
+            "minItems": 1
+          }
+        },
+        "required": ["task_uuids"]
+      }
+    },
+    {
+      "name": "move_tasks",
+      "script": "../scripts/move_tasks.py",
+      "description": "Move one or more tasks to a different list (Today, Anytime, Someday, Upcoming, Inbox). Accepts multiple task UUIDs for bulk moves.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "UUIDs of tasks to move",
+            "minItems": 1
+          },
+          "target_list": {
+            "type": "string",
+            "enum": ["today", "anytime", "someday", "upcoming", "inbox"],
+            "description": "Target list to move tasks to"
+          }
+        },
+        "required": ["task_uuids", "target_list"]
+      }
+    },
+    {
+      "name": "add_tags",
+      "script": "../scripts/add_tags.py",
+      "description": "Add tags to one or more tasks (appends to existing tags, doesn't replace). Accepts multiple task UUIDs for bulk tagging.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "UUIDs of tasks to tag",
+            "minItems": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tags to add",
+            "minItems": 1
+          }
+        },
+        "required": ["task_uuids", "tags"]
+      }
+    },
+    {
+      "name": "remove_tags",
+      "script": "../scripts/remove_tags.py",
+      "description": "Remove specific tags from one or more tasks. Accepts multiple task UUIDs for bulk tag removal.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "task_uuids": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "UUIDs of tasks",
+            "minItems": 1
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tags to remove",
+            "minItems": 1
+          }
+        },
+        "required": ["task_uuids", "tags"]
+      }
+    },
+    {
+      "name": "list_areas",
+      "script": "../scripts/list_areas.py",
+      "description": "List all Things3 areas with their IDs and tags using clean AppleScript architecture.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "list_projects",
+      "script": "../scripts/list_projects.py",
+      "description": "List all Things3 projects with metadata including name, ID, area, tags, and status. Optionally filter by area name.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "area": {
+            "type": "string",
+            "description": "Filter projects by area name (optional)"
+          }
+        }
+      }
+    },
+    {
+      "name": "list_tags",
+      "script": "../scripts/list_tags.py",
+      "description": "List all available Things3 tags including their names, IDs, and parent tags (for nested tags).",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "create_project",
+      "script": "../scripts/create_project.py",
+      "description": "Create a new project in Things3. Supports area assignment, tags, and notes.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Project name"
+          },
+          "area": {
+            "type": "string",
+            "description": "Area to place project in"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tags to apply"
+          },
+          "notes": {
+            "type": "string",
+            "description": "Project notes"
+          }
+        },
+        "required": ["name"]
+      }
+    },
+    {
+      "name": "create_area",
+      "script": "../scripts/create_area.py",
+      "description": "Create a new area in Things3. Supports tags.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Area name"
+          },
+          "tags": {
+            "type": "array",
+            "items": {"type": "string"},
+            "description": "Tags to apply"
+          }
+        },
+        "required": ["name"]
+      }
+    },
+    {
+      "name": "get_selected",
+      "script": "../scripts/get_selected.py",
+      "description": "Get currently selected tasks in the Things3 UI. Useful for acting on tasks the user has already selected.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    {
+      "name": "get_project_tasks",
+      "script": "../scripts/get_project_tasks.py",
+      "description": "Get all tasks within a specific project by project ID.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "project_id": {
+            "type": "string",
+            "description": "Project ID"
+          }
+        },
+        "required": ["project_id"]
+      }
+    },
+    {
+      "name": "migrate_inbox_to_notion",
+      "script": "../scripts/migrate_inbox.py",
+      "description": "Migrate Things3 inbox items and tagged projects to Notion blocks. Processes: (1) empty-title items (quick capture notes), (2) items tagged 'migrate to notion', (3) projects tagged 'migrate to notion' (migrates all tasks within). Creates toggle blocks in Notion and removes migrated items from Things3. Default block ID can be configured in personal-taxonomy.json under 'notion.default_migration_block_id'. Project-specific block IDs can be mapped in 'notion.project_block_mappings'.",
+      "enabled": true,
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "block_id": {
+            "type": "string",
+            "description": "Notion block ID (32-character hash) to append migrated content to (optional if default is set in personal-taxonomy.json)",
+            "pattern": "^[a-fA-F0-9]{32}$"
+          },
+          "include_titled": {
+            "type": "boolean",
+            "description": "Include items with titles (default: false - only empty titles and tagged items)",
+            "default": false
+          },
+          "migrate_projects": {
+            "type": "boolean",
+            "description": "Migrate projects tagged 'migrate to notion' (default: true)",
+            "default": true
+          }
+        }
+      }
+    }
+  ]
+}
