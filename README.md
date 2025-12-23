@@ -1,5 +1,9 @@
 # Things3 MCP Tools
 
+Except for specific skills and scripts that I added, I would recommend this MCP instead: https://github.com/hald/things-mcp
+
+---
+
 Model Context Protocol (MCP) tools for Things3 task management with optional Notion integration. Provides comprehensive automation for Things3 via AppleScript and direct SQLite access, with Claude Code skills for workflow guidance.
 
 ## Demo
